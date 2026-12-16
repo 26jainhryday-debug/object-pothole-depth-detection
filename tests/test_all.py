@@ -167,6 +167,14 @@ def test_esp32_stops_when_link_is_lost(monkeypatch, capsys):
     assert max(duty[25]) > 0 and duty[25][-1] == 0 and duty[13][-1] == 0
 
 
+def test_esp32_directions(monkeypatch):
+    mod, _ = load_esp32(monkeypatch, "")
+    left = mod.Side(*mod.LEFT)
+    for speed, pins in ((50, (1, 0)), (-50, (0, 1)), (0, (0, 0))):
+        left.set(speed)
+        assert (left.a.v, left.b.v) == pins
+
+
 def test_training_labels(tmp_path):
     from train_pothole import to_yolo
     f = tmp_path / "a.xml"
