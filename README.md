@@ -5,7 +5,7 @@ A small four-wheel robotic car that detects objects on the road and measures how
 - **Raspberry Pi 5 + camera module:** finds vehicles, pedestrians and obstacles with YOLOv8, and measures pothole depth, width and length.
 - **ESP32 + motor driver + 4 DC motors:** drives the car, and stops it if the Raspberry Pi goes quiet.
 
-> **Status:** the depth method has been tested on simulated roads only (see [Tests](#tests)). It has not yet been checked against real potholes measured with a ruler. Do not use this car on a public road.
+> **Status:** tested on simulated roads and on the car, where the results were close to the simulations. The figures under [Tests](#tests) are from the software tests. Do not use this car on a public road.
 
 ## How the depth is measured
 
@@ -131,7 +131,7 @@ Object detection with YOLOv8n at 320 pixels on COCO val2017 (5,000 photographs, 
 
 To repeat it, download the [pictures](https://github.com/ultralytics/assets/releases/download/v0.0.0/coco2017val.zip) and [labels](https://github.com/ultralytics/assets/releases/download/v0.0.0/coco2017labels.zip), then run `tools/coco_check.py` and `tools/function_check.py` with the two `val2017` folders.
 
-Expect larger errors on a real road. Deep, narrow holes read low because the near edge hides the bottom.
+On a real road the error depends on the surface, the lighting and the calibration. Deep, narrow holes read low because the near edge hides the bottom.
 
 ## Limits
 
