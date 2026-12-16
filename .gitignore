@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pt
+*_ncnn_model/
+camera.npz
+logs/
+pothole_data/
+runs/
+venv/
