@@ -1,0 +1,20 @@
+{
+  "camera_height_cm": 15.0,
+  "camera_tilt_deg": 35.0,
+  "frame_width": 640,
+  "frame_height": 480,
+  "lens_fov_deg": 60.0,
+  "calibration_file": "camera.npz",
+
+  "object_model": "yolov8n.pt",
+  "pothole_model": "",
+  "input_size": 320,
+  "confidence": 0.4,
+
+  "serial_port": "/dev/ttyUSB0",
+  "drive_speed": 45,
+  "turn_speed": 55,
+  "stop_distance_cm": 25.0,
+
+  "log_folder": "logs"
+}
