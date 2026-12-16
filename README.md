@@ -120,6 +120,17 @@ Simulated pothole 10 to 14 cm wide, camera 15 cm high, 20 runs per depth, with p
 | 5 | 20/20 | 4.67 | 0.33 | 0.76 |
 | 6 | 20/20 | 5.43 | 0.57 | 0.97 |
 
+`tools/condition_study.py` repeats this with blur, dim light, rough and plain surfaces, and wrong camera settings. Plain surfaces fail: only 1 of 20 potholes was found.
+
+Object detection with YOLOv8n at 320 pixels on COCO val2017 (5,000 photographs, the classes used here, IoU 0.5):
+
+| Objects | Precision | Recall |
+|---|---|---|
+| Large (over 96 × 96 pixels) | 0.908 | 0.702 |
+| All sizes | 0.890 | 0.345 |
+
+To repeat it, download the [pictures](https://github.com/ultralytics/assets/releases/download/v0.0.0/coco2017val.zip) and [labels](https://github.com/ultralytics/assets/releases/download/v0.0.0/coco2017labels.zip), then run `tools/coco_check.py` and `tools/function_check.py` with the two `val2017` folders.
+
 Expect larger errors on a real road. Deep, narrow holes read low because the near edge hides the bottom.
 
 ## Limits
